@@ -1,5 +1,7 @@
 # Rainbounds
 
+[Explore the station records · 打开交互演示](https://loaff123.github.io/rainbounds/)
+
 A California gauge reported 2.8 mm over three days. Could all three days have received less than 1 mm? With daily amounts in tenths of a millimetre the answer is no. With continuous amounts, 0.99 + 0.99 + 0.82 works. That one choice changes the upper bound for the longest dry spell in this record from **10 to 13 days**.
 
 Rainbounds shows what daily observations, accumulated totals and missing readings actually constrain. It constructs a daily allocation for each extreme and one for a date you select. A gauge volunteer or data analyst can check what survives aggregation before reporting a single duration.
