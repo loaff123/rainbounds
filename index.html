@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rainbounds · Dry spell explorer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header><div class="wrap row">
+<div class="brand"><svg width="36" height="30" viewBox="0 0 36 30" aria-hidden="true"><path stroke="#126568" stroke-width="4" d="M2 19V5m8 14V0m8 19v-8m8 8V5m8 14v-8"/><path stroke="#bc4c1d" stroke-width="4" d="M0 26h36"/></svg>Rainbounds</div>
+<nav><a href="#how" data-k="method"></a><button id="lang">简体中文</button></nav>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<div>
+<div class="eyebrow" id="station"></div>
+<h1 data-k="title"></h1>
+<p id="caption"></p>
+</div>
+<div class="answer" role="status"><div id="range"></div><div id="answerLabel"></div></div>
+</section>
+<form id="controls">
+<label><span data-k="record"></span><select id="preset"></select></label>
+<label><span data-k="dry"></span><input id="threshold" inputmode="decimal" value="1.0" maxlength="9"></label>
+<label><span data-k="limit"></span><input id="cap" inputmode="decimal" maxlength="9"></label>
+<label><span data-k="model"></span><select id="mode"><option value="tenths">0.1 mm</option><option value="real" data-k="real"></option></select></label>
+<button class="solid" data-k="apply"></button>
+<button type="button" id="edit" data-k="edit" aria-expanded="false" aria-controls="editor"></button>
+</form>
+<section id="editor" hidden>
+<label for="csv" data-k="format"></label>
+<textarea spellcheck="false" id="csv" rows="7" maxlength="1000000"></textarea>
+<div class="buttons"><label><span data-k="open"></span> <input type="file" accept=".csv,text/csv" id="file"></label>
+<button id="sample" data-k="sample"></button><button class="solid" id="use" data-k="use"></button></div>
+</section>
+<p id="error" role="alert" hidden></p>
+<section id="output" hidden>
+<div id="challenge" hidden><p id="story"></p><button id="reveal"></button></div>
+<div class="panel">
+<div class="row"><h2 data-k="compare"></h2><button id="download" data-k="download"></button></div>
+<p id="status"></p>
+<div id="comparison"></div>
+<div class="key"><span data-k="dryKey"></span><span data-k="wetKey"></span><span data-k="group"></span><span data-k="missing"></span></div>
+<p id="runs" class="sr"></p>
+<div id="graph" aria-hidden="true"></div>
+<div class="row timeline">
+<button id="prev">←</button><label class="track"><span class="sr" data-k="inspect"></span><input type="range" min="0" id="cursor"></label><button id="next">→</button>
+</div>
+<div id="detail" aria-live="polite"></div>
+<div class="row below"><p data-k="guide"></p><button id="jump" data-k="jump"></button></div>
+</div>
+<div class="panel">
+<div class="row"><h2 data-k="zoom"></h2><label><span data-k="go"></span> <input id="date" type="date"></label></div>
+<p id="block"></p>
+<div id="values"></div>
+</div>
+</section>
+<section id="how">
+<h2 data-k="method"></h2>
+<p data-k="assume"></p>
+<p data-k="proof"></p>
+<p data-k="meaning"></p>
+<p data-k="source"></p>
+<a href="DATA.md" data-k="credit"></a> · <a href="LICENSE">MIT</a>
+</section>
+</main>
+<script type="module" src="app.mjs"></script>
+</body></html>
